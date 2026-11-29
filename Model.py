@@ -285,7 +285,8 @@ class Gaussians(torch.nn.Module):
         self._scales = optimizable_tensors['scales']
         self._rotations = optimizable_tensors['rotations']
 
-    def reset_densification_info(self):
+    def reset_densification_info(self) -> None:
+        """Resets the densification info buffers to zero."""
         n_points = self._positions.shape[0]
         n_floats = 3 if Gaussians.GOF_DENSIFICATION_GRAD else 2
         self.densification_info = torch.zeros((n_floats, n_points, 1), dtype=torch.float32, device='cuda')
