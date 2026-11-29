@@ -48,7 +48,7 @@ if int(torch.__version__.split('.')[0]) < 2:  # torch 1.x defaults to C++14
 if ENABLE_NVCC_LINEINFO:
     nvcc_flags.append('-lineinfo')
 if int(CUDA_VERSION.split('.')[0]) >= 13:
-    nvcc_flags.append('-static-global-template-stub=false')  # Enforce old compiler behavior
+    nvcc_flags.append('-static-global-template-stub=false')  # enforce old compiler behavior
 
 benchmark_cxx_flags = ['-O3']
 benchmark_nvcc_flags = ['-O3', '-use_fast_math']
