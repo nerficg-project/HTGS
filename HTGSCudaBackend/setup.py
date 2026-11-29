@@ -10,8 +10,6 @@ __author__ = 'Florian Hahlbohm, Timon Scholz'
 __description__ = 'Provides various CUDA-accelerated functionality for the HTGS method.'
 
 ENABLE_NVCC_LINEINFO = False  # set to True for profiling kernels with Nsight Compute (overhead is minimal)
-CUDA_VERSION = torch.version.cuda
-assert CUDA_VERSION is not None, 'Installed PyTorch version does not support CUDA'
 
 module_root = Path(__file__).parent.absolute()
 extension_name = module_root.name
@@ -47,7 +45,7 @@ if int(torch.__version__.split('.')[0]) < 2:  # torch 1.x defaults to C++14
     nvcc_flags.append('-std=c++17')
 if ENABLE_NVCC_LINEINFO:
     nvcc_flags.append('-lineinfo')
-if int(CUDA_VERSION.split('.')[0]) >= 13:
+if int(torch.version.cuda.split('.')[0]) >= 13:
     nvcc_flags.append('-static-global-template-stub=false')  # enforce old compiler behavior
 
 benchmark_cxx_flags = ['-O3']
