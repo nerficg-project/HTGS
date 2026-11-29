@@ -2,6 +2,7 @@ import os
 from glob import glob
 from pathlib import Path
 
+import torch
 from setuptools import setup
 from torch.utils.cpp_extension import CUDAExtension, BuildExtension
 
@@ -38,8 +39,10 @@ for module in cuda_modules:
     include_dirs.append(str(extension_root / module / 'include'))
 
 # set up compiler flags
-cxx_flags = ['/std:c++17' if os.name == 'nt' else '-std=c++17']
-nvcc_flags = ['-std=c++17']
+cxx_flags, nvcc_flags = [], []
+if int(torch.__version__.split('.')[0]) < 2:  # torch 1.x defaults to C++14
+    cxx_flags.append('/std:c++17' if os.name == 'nt' else '-std=c++17')
+    nvcc_flags.append('-std=c++17')
 if ENABLE_NVCC_LINEINFO:
     nvcc_flags.append('-lineinfo')
 
