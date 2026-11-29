@@ -734,4 +734,3 @@ class HTGSModel(BaseModel):
         data['comments'] = ['SplatRenderMode: default', 'Generated with NeRFICG/HTGS']
 
         return data
-
