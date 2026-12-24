@@ -232,13 +232,13 @@ This project is licensed under the MIT license (see [LICENSE](LICENSE)).
 If you use this code for your research projects, please consider a citation:
 ```bibtex
 @article{hahlbohm2025htgs,
-  title = {Efficient Perspective-Correct 3D Gaussian Splatting Using Hybrid Transparency}, 
-  author = {Hahlbohm, Florian and Friederichs, Fabian and Weyrich, Tim and Franke, Linus and Kappel, Moritz and Castillo, Susana and Stamminger, Marc and Eisemann, Martin and Magnor, Marcus},
+  title   = {Efficient Perspective-Correct 3D Gaussian Splatting Using Hybrid Transparency},
+  author  = {Hahlbohm, Florian and Friederichs, Fabian and Weyrich, Tim and Franke, Linus and Kappel, Moritz and Castillo, Susana and Stamminger, Marc and Eisemann, Martin and Magnor, Marcus},
   journal = {Computer Graphics Forum},
-  volume = {44},
-  number = {2},
-  doi = {10.1111/cgf.70014},
-  year = {2025},
-  url = {https://fhahlbohm.github.io/htgs/}
+  volume  = {44},
+  number  = {2},
+  year    = {2025},
+  doi     = {10.1111/cgf.70014},
+  url     = {https://fhahlbohm.github.io/htgs/}
 }
 ```
